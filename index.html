@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI UNIVERSE – Explore the World of Artificial Intelligence</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#060a17',
+                            800: '#0a0f2c',
+                            700: '#121936',
+                        },
+                        purple: {
+                            900: '#1e1035',
+                            600: '#6c5ce7',
+                            500: '#8c7ae6',
+                        },
+                        cyan: {
+                            400: '#00f2fe',
+                            500: '#00d2ff',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060a17;
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism panel styles */
+        .glass-panel {
+            background: rgba(18, 25, 54, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(30, 16, 53, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(0, 242, 254, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Glowing text & visuals */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(108, 92, 231, 0.35);
+        }
+
+        /* Flashcard 3D Perspective Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom UI Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060a17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #121936;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6c5ce7;
+        }
+
+        /* Keyframe floating animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 8s ease-in-out 2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- Glowing Background Lights -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none -z-10 animate-float"></div>
+    <div class="fixed bottom-1/3 right-10 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none -z-10 animate-float-delayed"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToSection('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                        <i class="fa-solid fa-atom text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold bg-gradient-to-r from-cyan-400 via-white to-purple-500 bg-clip-text text-transparent tracking-wider">AI UNIVERSE</span>
+                        <span class="block text-[10px] text-cyan-400 tracking-widest font-semibold uppercase">Thinking in HTML</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Links -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                    <button onclick="scrollToSection('home')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium hover:text-cyan-400 hover:bg-white/5 transition-all text-cyan-400">Home</button>
+                    <button onclick="scrollToSection('explorer')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium hover:text-cyan-400 hover:bg-white/5 transition-all text-gray-300">AI Explorer</button>
+                    <button onclick="scrollToSection('applications')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium hover:text-cyan-400 hover:bg-white/5 transition-all text-gray-300">Applications</button>
+                    <button onclick="scrollToSection('flashcards')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium hover:text-cyan-400 hover:bg-white/5 transition-all text-gray-300">Flashcards</button>
+                    <button onclick="scrollToSection('quiz')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-lg shadow-purple-600/30 transition-all transform hover:scale-105">Take Quiz</button>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <button onclick="scrollToSection('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-cyan-400 hover:bg-white/5">Home</button>
+            <button onclick="scrollToSection('explorer'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5">AI Explorer</button>
+            <button onclick="scrollToSection('applications'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5">Applications</button>
+            <button onclick="scrollToSection('flashcards'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5">Flashcards</button>
+            <button onclick="scrollToSection('quiz'); toggleMobileMenu()" class="block w-full text-center py-3 rounded-lg text-base font-semibold bg-gradient-to-r from-cyan-500 to-purple-600 text-white">Take Quiz</button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- SECTION 1: HOME DASHBOARD -->
+        <section id="home" class="relative pt-12 pb-20 md:pt-20 md:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Text -->
+                    <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glass-card border-cyan-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span>Interactive AI Learning Platform</span>
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            AI UNIVERSE: Explore the Future of <br>
+                            <span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-purple-600 bg-clip-text text-transparent glow-text">
+                                Artificial Intelligence
+                            </span>
+                        </h1>
+                        
+                        <p class="text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Master Machine Learning, Deep Neural Networks, Generative AI, and computer vision through interactive concept modules, flashcards, and knowledge quizzes.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                            <button onclick="scrollToSection('explorer')" class="px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-xl shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 flex items-center space-x-3">
+                                <span>Start Exploring</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+                            <button onclick="scrollToSection('quiz')" class="px-8 py-4 rounded-xl font-bold glass-card hover:bg-white/10 text-white transition-all flex items-center space-x-3">
+                                <i class="fa-solid fa-vial text-cyan-400"></i>
+                                <span>Test Your Knowledge</span>
+                            </button>
+                        </div>
+
+                        <!-- Statistics Counter Bar -->
+                        <div class="grid grid-cols-4 gap-3 pt-8 border-t border-white/10">
+                            <div class="glass-card p-3 rounded-xl text-center">
+                                <span class="block text-xl sm:text-2xl font-bold text-cyan-400">6 Core</span>
+                                <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">Concepts</span>
+                            </div>
+                            <div class="glass-card p-3 rounded-xl text-center">
+                                <span class="block text-xl sm:text-2xl font-bold text-purple-400">5 Major</span>
+                                <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">Industries</span>
+                            </div>
+                            <div class="glass-card p-3 rounded-xl text-center">
+                                <span class="block text-xl sm:text-2xl font-bold text-cyan-400">5 Dynamic</span>
+                                <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">Flashcards</span>
+                            </div>
+                            <div class="glass-card p-3 rounded-xl text-center">
+                                <span class="block text-xl sm:text-2xl font-bold text-purple-400">3 Level</span>
+                                <span class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wide">Quiz Deck</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Graphic Illustration -->
+                    <div class="lg:col-span-5 relative flex justify-center">
+                        <div class="w-full max-w-md aspect-square relative glass-panel rounded-3xl p-8 border border-cyan-500/20 flex flex-col items-center justify-center text-center glow-purple">
+                            <div class="relative w-48 h-48 mb-6 flex items-center justify-center">
+                                <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyan-400/40 animate-spin" style="animation-duration: 20s;"></div>
+                                <div class="absolute inset-4 rounded-full border-2 border-purple-500/30 animate-spin" style="animation-duration: 12s; animation-direction: reverse;"></div>
+                                <div class="w-28 h-28 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-2xl shadow-cyan-500/50">
+                                    <i class="fa-solid fa-brain text-5xl text-white"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Neural Hub Active</h3>
+                            <p class="text-xs text-gray-300">Click any navigation link to begin your journey across artificial intelligence domains.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: AI EXPLORER -->
+        <section id="explorer" class="py-20 bg-navy-800/50 relative border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold text-cyan-400 tracking-widest uppercase mb-2">Interactive Modules</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">AI Explorer Concepts</p>
+                    <p class="mt-4 text-gray-400">Click any card below to view detailed technical explanations, core principles, and real-world implementations.</p>
+                </div>
+
+                <!-- Concept Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="concept-grid">
+                    <!-- Dynamic concept card rendering via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept Card Details Modal -->
+        <div id="concept-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+            <div class="glass-panel w-full max-w-2xl rounded-2xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl relative">
+                <button onclick="closeConceptModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                
+                <div class="flex items-center space-x-4 mb-6">
+                    <div id="modal-icon-container" class="w-14 h-14 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-cyan-500/20">
+                    </div>
+                    <div>
+                        <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+                        <span id="modal-badge" class="inline-block mt-1 text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30">Core Domain</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Comprehensive Explanation</h4>
+                        <p id="modal-description" class="text-gray-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-purple-900/40 border border-purple-500/20">
+                        <h4 class="text-xs font-bold text-purple-300 uppercase tracking-wider mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-cyan-400"></i> Real-World Example
+                        </h4>
+                        <p id="modal-example" class="text-sm text-gray-200"></p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-navy-700/60 border border-cyan-500/20">
+                        <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-gear"></i> Technical Highlights
+                        </h4>
+                        <p id="modal-highlights" class="text-sm text-gray-300"></p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-white/10 flex justify-end">
+                    <button onclick="closeConceptModal()" class="px-6 py-2.5 rounded-lg font-semibold bg-white/10 hover:bg-white/20 text-white transition-all text-sm">
+                        Close Definition
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: REAL-WORLD APPLICATIONS -->
+        <section id="applications" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-extrabold text-cyan-400 tracking-widest uppercase mb-2">Industrial Impact</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Real-World Applications</p>
+                    <p class="mt-4 text-gray-400">Filter applications by sector to discover how AI algorithms drive practical transformation.</p>
+                </div>
+
+                <!-- Industry Filter Controls -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-buttons">
+                    <button onclick="filterApplications('all')" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg">All</button>
+                    <button onclick="filterApplications('healthcare')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-gray-300 hover:text-white">Healthcare</button>
+                    <button onclick="filterApplications('education')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-gray-300 hover:text-white">Education</button>
+                    <button onclick="filterApplications('transportation')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-gray-300 hover:text-white">Transportation</button>
+                    <button onclick="filterApplications('space')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-gray-300 hover:text-white">Space Exploration</button>
+                    <button onclick="filterApplications('science')" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-gray-300 hover:text-white">Scientific Research</button>
+                </div>
+
+                <!-- Industry Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="applications-grid">
+                    <!-- Dynamic applications rendering via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE FLASHCARDS -->
+        <section id="flashcards" class="py-20 bg-navy-800/50 relative border-t border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-extrabold text-cyan-400 tracking-widest uppercase mb-2">Memory Retention Deck</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Interactive Flashcards</p>
+                    <p class="mt-4 text-gray-400">Click card to flip between terminology questions and explanations.</p>
+                </div>
+
+                <div class="max-w-xl mx-auto">
+                    <!-- Card Progress Indicator Header -->
+                    <div class="flex justify-between items-center mb-4 text-sm font-semibold text-gray-400">
+                        <span id="flashcard-counter">Card 1 of 5</span>
+                        <span class="text-xs text-cyan-400 uppercase tracking-wide flex items-center gap-1">
+                            <i class="fa-solid fa-rotate"></i> Flip Card
+                        </span>
+                    </div>
+
+                    <!-- 3D Flip Card Widget -->
+                    <div class="perspective-1000 w-full h-80 cursor-pointer" onclick="flipFlashcard()">
+                        <div id="flashcard" class="flip-card w-full h-full">
+                            <div class="flip-card-inner">
+                                <!-- Card Front -->
+                                <div class="flip-card-front glass-panel border border-cyan-500/30 p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+                                    <span id="flashcard-category" class="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-4"></span>
+                                    <h3 id="flashcard-front-text" class="text-2xl sm:text-3xl font-extrabold text-white mb-4"></h3>
+                                    <p class="text-xs text-gray-400">Tap to flip card</p>
+                                </div>
+                                <!-- Card Back -->
+                                <div class="flip-card-back glass-panel bg-gradient-to-br from-navy-700 to-purple-900 border border-purple-500/40 p-8 flex flex-col items-center justify-center text-center shadow-2xl">
+                                    <span class="text-xs font-bold text-purple-300 uppercase tracking-widest mb-2">Explanation & Details</span>
+                                    <p id="flashcard-back-text" class="text-gray-200 text-base leading-relaxed mb-4"></p>
+                                    <span class="text-xs text-cyan-400 font-semibold">Click to flip back</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Control Buttons -->
+                    <div class="flex items-center justify-between mt-8 gap-4">
+                        <button onclick="prevFlashcard()" class="px-5 py-3 rounded-xl glass-card hover:bg-white/10 text-white font-semibold flex items-center space-x-2 text-sm">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        
+                        <button onclick="flipFlashcard()" class="px-5 py-3 rounded-xl glass-card hover:bg-white/10 text-cyan-400 font-semibold text-sm">
+                            <span>Flip Card</span>
+                        </button>
+
+                        <button onclick="restartFlashcards()" class="p-3 rounded-xl glass-card hover:bg-white/10 text-cyan-400 transition-all" title="Restart Deck">
+                            <i class="fa-solid fa-arrows-rotate text-lg"></i>
+                        </button>
+
+                        <button onclick="nextFlashcard()" class="px-5 py-3 rounded-xl glass-card hover:bg-white/10 text-white font-semibold flex items-center space-x-2 text-sm">
+                            <span>Next</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: AI KNOWLEDGE QUIZ -->
+        <section id="quiz" class="py-20 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-extrabold text-cyan-400 tracking-widest uppercase mb-2">Knowledge Evaluation</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">AI Knowledge Quiz</p>
+                    <p class="mt-4 text-gray-400">Select your difficulty level tab and answer multiple choice questions to assess your mastery.</p>
+                </div>
+
+                <!-- Main Quiz Panel -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-purple-500/30 shadow-2xl relative">
+                    
+                    <!-- Level Selection Screen -->
+                    <div id="quiz-level-select" class="space-y-6">
+                        <h3 class="text-xl font-bold text-center text-white mb-6">Select Quiz Difficulty</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <button onclick="startQuiz('beginner')" class="glass-card p-6 rounded-2xl text-left hover:border-cyan-400 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                                    <i class="fa-solid fa-seedling text-xl"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-1">Beginner Level</h4>
+                                <p class="text-xs text-gray-400">5 Questions on core terminology and introductory AI.</p>
+                            </button>
+
+                            <button onclick="startQuiz('intermediate')" class="glass-card p-6 rounded-2xl text-left hover:border-purple-400 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                                    <i class="fa-solid fa-gears text-xl"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-1">Intermediate Level</h4>
+                                <p class="text-xs text-gray-400">5 Questions on Machine Learning & Neural Networks.</p>
+                            </button>
+
+                            <button onclick="startQuiz('advanced')" class="glass-card p-6 rounded-2xl text-left hover:border-pink-400 transition-all group">
+                                <div class="w-12 h-12 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center mb-4 group-hover:bg-pink-500 group-hover:text-white transition-all">
+                                    <i class="fa-solid fa-microchip text-xl"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-1">Advanced Level</h4>
+                                <p class="text-xs text-gray-400">5 Questions on Generative Models & System Architecture.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Quiz View -->
+                    <div id="quiz-active" class="hidden space-y-6">
+                        <!-- Progress Header Bar -->
+                        <div class="flex justify-between items-center text-sm font-semibold text-gray-300">
+                            <span id="quiz-level-badge" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 uppercase text-xs"></span>
+                            <span id="quiz-progress-text">Question 1 of 5</span>
+                        </div>
+
+                        <!-- Progress Bar Container -->
+                        <div class="w-full h-2 bg-navy-900 rounded-full overflow-hidden border border-white/10">
+                            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-600 transition-all duration-300" style="width: 20%;"></div>
+                        </div>
+
+                        <!-- Question Box -->
+                        <div class="pt-4">
+                            <h3 id="quiz-question" class="text-xl sm:text-2xl font-bold text-white mb-6"></h3>
+                            
+                            <!-- Options Grid -->
+                            <div id="quiz-options" class="space-y-3">
+                                <!-- Dynamic Options rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Instant Answer Feedback Box -->
+                        <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm leading-relaxed border"></div>
+
+                        <!-- Navigation Controls -->
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                            <button onclick="resetQuizToSelect()" class="text-xs font-semibold text-gray-400 hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Switch Difficulty
+                            </button>
+                            <button id="next-question-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-purple-600 text-white shadow-lg transition-all">
+                                Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Final Quiz Summary Screen -->
+                    <div id="quiz-results" class="hidden text-center space-y-6 py-6">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center mx-auto shadow-xl shadow-cyan-500/30">
+                            <i class="fa-solid fa-trophy text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-extrabold text-white">Quiz Complete!</h3>
+                        
+                        <div class="p-6 rounded-2xl glass-card inline-block max-w-sm w-full space-y-2">
+                            <span class="text-xs text-gray-400 uppercase tracking-widest font-semibold">Your Final Score</span>
+                            <div id="final-score" class="text-5xl font-extrabold text-cyan-400">0 / 5</div>
+                            <p id="performance-msg" class="text-sm font-medium text-purple-300 pt-2"></p>
+                        </div>
+
+                        <div class="pt-4 flex justify-center gap-4">
+                            <button onclick="resetQuizToSelect()" class="px-8 py-3.5 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-lg shadow-purple-600/30 transition-all transform hover:scale-105">
+                                <i class="fa-solid fa-rotate-right mr-2"></i> Restart Quiz
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel border-t border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:flex sm:justify-between sm:items-center">
+            <p class="text-sm text-gray-400">© 2026 AI UNIVERSE – Internship Project: <span class="text-cyan-400 font-semibold">Thinking in HTML</span></p>
+            <div class="mt-4 sm:mt-0 flex justify-center space-x-6 text-sm text-gray-400">
+                <span class="hover:text-cyan-400 transition-all cursor-pointer" onclick="scrollToSection('home')">Home</span>
+                <span class="hover:text-cyan-400 transition-all cursor-pointer" onclick="scrollToSection('explorer')">Explorer</span>
+                <span class="hover:text-cyan-400 transition-all cursor-pointer" onclick="scrollToSection('quiz')">Quiz</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Controllers -->
+    <script>
+        /* 1. SECTION DATA */
+
+        // Explorer Concepts Data
+        const explorerConcepts = [
+            {
+                id: 'ai',
+                title: 'Artificial Intelligence',
+                icon: 'fa-brain',
+                badge: 'Broad Concept',
+                desc: 'The broad simulation of human intelligence in computational systems engineered to think, reason, learn, and solve intricate problems autonomously.',
+                example: 'Autonomous warehouse robotics, smart personal assistants, and real-time fraud detection systems.',
+                highlights: 'Encompasses symbolic logic, automated decision reasoning, and adaptive system optimization.'
+            },
+            {
+                id: 'ml',
+                title: 'Machine Learning',
+                icon: 'fa-diagram-project',
+                badge: 'Sub-field of AI',
+                desc: 'A core subset of AI enabling computational algorithms to extract patterns from structured historical data and make accurate predictions without explicit rules.',
+                example: 'Email spam filtering, product recommendation engines on e-commerce, and credit risk evaluation.',
+                highlights: 'Utilizes supervised learning, unsupervised clustering, and reinforcement reward frameworks.'
+            },
+            {
+                id: 'dl',
+                title: 'Deep Learning',
+                icon: 'fa-network-wired',
+                badge: 'Neural Networks',
+                desc: 'An advanced branch of Machine Learning modeled after human biological neural structures, using multi-layer networks to extract high-level feature representations.',
+                example: 'Real-time object perception in self-driving cars and diagnostic medical imaging analysis.',
+                highlights: 'Employs Convolutional Neural Networks (CNNs), Recurrent Networks, and deep backpropagation.'
+            },
+            {
+                id: 'genai',
+                title: 'Generative AI',
+                icon: 'fa-wand-magic-sparkles',
+                badge: 'Content Generation',
+                desc: 'AI architectures designed to generate brand-new human-like content, including high-resolution artwork, prose, code structures, and audio compositions.',
+                example: 'Large Language Models (ChatGPT, Claude) generating textual code or diffusion models creating imagery.',
+                highlights: 'Powered by Transformers, Generative Adversarial Networks (GANs), and Latent Diffusion models.'
+            },
+            {
+                id: 'nlp',
+                title: 'Natural Language Processing',
+                icon: 'fa-comments',
+                badge: 'Linguistics',
+                desc: 'The discipline focused on enabling computers to analyze, comprehend, translate, and synthesize human natural spoken and written languages seamlessly.',
+                example: 'Automated real-time speech translation applications, customer sentiment classifiers, and voice bots.',
+                highlights: 'Includes tokenization, semantic embedding vectors, entity recognition, and sequence decoding.'
+            },
+            {
+                id: 'cv',
+                title: 'Computer Vision',
+                icon: 'fa-eye',
+                badge: 'Visual Perception',
+                desc: 'The field of AI that equips software systems to identify visual patterns, interpret camera feeds, and extract spatial awareness from images and video streams.',
+                example: 'Biometric facial unlocking on smartphones, automated visual quality inspection, and MRI scans.',
+                highlights: 'Focuses on object identification, image segmentation, optical character recognition, and depth sensing.'
+            }
+        ];
+
+        // Real-World Applications Data
+        const applicationsData = [
+            {
+                category: 'healthcare',
+                title: 'Early Diagnostic Oncology',
+                icon: 'fa-heart-pulse',
+                desc: 'Deep learning classifiers analyze radiological mammograms and MRI scans to pinpoint early-stage malignant tumors prior to visual detection.'
+            },
+            {
+                category: 'education',
+                title: 'Adaptive Learning Engines',
+                icon: 'fa-graduation-cap',
+                desc: 'AI dynamic assessment systems evaluate individual student comprehension speeds and adjust curriculum difficulty in real time.'
+            },
+            {
+                category: 'transportation',
+                title: 'Autonomous Fleet Navigation',
+                icon: 'fa-car-side',
+                desc: 'Sensor fusion integrating computer vision and LiDAR enables self-driving vehicles to navigate complex traffic intersections safely.'
+            },
+            {
+                category: 'space',
+                title: 'Exoplanet Transit Analysis',
+                icon: 'fa-user-astronaut',
+                desc: 'Machine learning classifiers analyze massive light-curve dataset streams from deep space telemetric observations to identify distant planets.'
+            },
+            {
+                category: 'science',
+                title: 'Molecular Protein Folding',
+                icon: 'fa-flask',
+                desc: 'Deep neural networks model complex 3D amino acid protein structures, drastically accelerating pharmaceutical drug discovery pipelines.'
+            },
+            {
+                category: 'healthcare',
+                title: 'Micro-Precision Robotic Surgery',
+                icon: 'fa-user-doctor',
+                desc: 'Surgical robotic platforms employ tremor-cancellation algorithms to assist surgeons during delicate neurological operations.'
+            }
+        ];
+
+        // Flashcards Data
+        const flashcardDeck = [
+            {
+                category: 'Foundations',
+                front: 'What is Artificial Intelligence (AI)?',
+                back: 'The branch of computer science dedicated to engineering smart systems capable of executing cognitive tasks that typically require human reasoning.'
+            },
+            {
+                category: 'Machine Learning',
+                front: 'Supervised vs. Unsupervised Learning',
+                back: 'Supervised learning trains models on labeled input-output pairs. Unsupervised learning uncovers hidden clusters and structural patterns in unlabeled data.'
+            },
+            {
+                category: 'Deep Learning',
+                front: 'What is an Artificial Neural Network?',
+                back: 'A computational architecture inspired by biological brain neurons, composed of interconnected node layers designed to process incoming signals.'
+            },
+            {
+                category: 'Generative AI',
+                front: 'What is a Large Language Model (LLM)?',
+                back: 'A deep learning Transformer model trained on vast textual corpora capable of contextual comprehension and human-like text generation.'
+            },
+            {
+                category: 'Computer Vision',
+                front: 'What is Semantic Image Segmentation?',
+                back: 'The task of assigning a class label to every pixel in a digital image to demarcate distinct objects and spatial boundaries accurately.'
+            }
+        ];
+
+        // Quiz Question Database (5 questions per level)
+        const quizData = {
+            beginner: [
+                {
+                    q: 'What does the acronym "AI" stand for?',
+                    options: ['Automated Integration', 'Artificial Intelligence', 'Advanced Algorithm', 'Analytical Interface'],
+                    answer: 1,
+                    explanation: 'AI stands for Artificial Intelligence—the engineering of intelligent computer systems.'
+                },
+                {
+                    q: 'Which branch of AI enables systems to learn directly from data without hard-coded rules?',
+                    options: ['Machine Learning', 'Firmware Flash', 'Static Logic', 'Database Indexing'],
+                    answer: 0,
+                    explanation: 'Machine Learning allows algorithms to learn and improve automatically from data experiences.'
+                },
+                {
+                    q: 'Which tool represents a practical application of Natural Language Processing?',
+                    options: ['Speech Translation Software', 'Disk Defragmenter', 'Graphic Card Driver', 'RAM Buffer'],
+                    answer: 0,
+                    explanation: 'Speech translation software processes human language to translate spoken text dynamically.'
+                },
+                {
+                    q: 'What type of AI creates original text, artwork, or code from input prompts?',
+                    options: ['Generative AI', 'Analytical AI', 'Deterministic AI', 'Static AI'],
+                    answer: 0,
+                    explanation: 'Generative AI models synthesize novel content based on training pattern probabilities.'
+                },
+                {
+                    q: 'Which AI technology enables software to analyze digital photos and videos?',
+                    options: ['Computer Vision', 'Audio Processing', 'Database Indexing', 'Network Routing'],
+                    answer: 0,
+                    explanation: 'Computer Vision provides software with the capabilities to parse visual digital inputs.'
+                }
+            ],
+            intermediate: [
+                {
+                    q: 'In Machine Learning, what defines Supervised Learning?',
+                    options: ['Learning without data', 'Training algorithms using labeled input and output data', 'Learning strictly via hardware manual control', 'Unfiltered data clustering'],
+                    answer: 1,
+                    explanation: 'Supervised Learning uses explicit target labels during the algorithmic model training phase.'
+                },
+                {
+                    q: 'What is the role of an activation function in Neural Networks?',
+                    options: ['Storing hard drive data', 'Introducing non-linearity to learn complex patterns', 'Rendering CSS animations', 'Formatting databases'],
+                    answer: 1,
+                    explanation: 'Activation functions allow neural networks to learn non-linear decision boundaries.'
+                },
+                {
+                    q: 'Which neural network architecture specializes in processing sequential textual data?',
+                    options: ['Transformers / RNNs', 'Sorting Trees', 'Linear Regressors', 'Binary Trees'],
+                    answer: 0,
+                    explanation: 'Transformers and Recurrent Neural Networks (RNNs) process sequential sequences like text.'
+                },
+                {
+                    q: 'What does "Overfitting" mean in Machine Learning model development?',
+                    options: ['Model fits training data too closely and fails to generalize to new data', 'Model is too small to train', 'Hardware runs out of memory', 'Data is corrupted'],
+                    answer: 0,
+                    explanation: 'Overfitting occurs when a model memorizes noise in training data instead of learning generalizable patterns.'
+                },
+                {
+                    q: 'Which Computer Vision task locates and draws bounding boxes around objects?',
+                    options: ['Object Detection', 'Database Indexing', 'Text Tokenization', 'Data Encryption'],
+                    answer: 0,
+                    explanation: 'Object Detection identifies specific objects and marks their locations using spatial bounding boxes.'
+                }
+            ],
+            advanced: [
+                {
+                    q: 'What core mechanism enables Transformer models to weigh contextual word relationships?',
+                    options: ['Convolutional Pooling', 'Self-Attention Mechanism', 'Genetic Selection', 'Random Dropout'],
+                    answer: 1,
+                    explanation: 'Self-Attention computes weighted connections between all tokens in a sequence concurrently.'
+                },
+                {
+                    q: 'What are the two competing neural networks inside a Generative Adversarial Network (GAN)?',
+                    options: ['Generator and Discriminator', 'Encoder and Decoder', 'Master and Slave', 'Input and Output'],
+                    answer: 0,
+                    explanation: 'A GAN pits a Generator (creating synthetic data) against a Discriminator (evaluating authenticity).'
+                },
+                {
+                    q: 'What is the main goal of the Gradient Descent optimization algorithm?',
+                    options: ['Minimizing the loss function by iteratively updating model weights', 'Encrypting neural network files', 'Rendering vector graphics', 'Cleaning raw text'],
+                    answer: 0,
+                    explanation: 'Gradient descent computes gradients to adjust weights in the direction of lower prediction error.'
+                },
+                {
+                    q: 'What does RLHF stand for in Large Language Model fine-tuning?',
+                    options: ['Reinforcement Learning from Human Feedback', 'Recursive Logic Host Framework', 'Rapid Linear Hardware Filter', 'Randomized Latent Frequency'],
+                    answer: 0,
+                    explanation: 'RLHF (Reinforcement Learning from Human Feedback) aligns model outputs with human preference values.'
+                },
+                {
+                    q: 'How do latent space Diffusion Models synthesize high-quality images?',
+                    options: ['By iteratively removing noise from a noisy input signal', 'By fetching images from Google Images', 'By scaling SVG graphics', 'By running HTML canvas scripts'],
+                    answer: 0,
+                    explanation: 'Diffusion models generate crisp images by executing a reverse denoising process over step iterations.'
+                }
+            ]
+        };
+
+        /* 2. INTERACTIVE LOGIC & EVENT HANDLERS */
+
+        // Navigation Smooth Scroll
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Mobile Menu Drawer Controller
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Section 2: Render Explorer Cards
+        function renderExplorerCards() {
+            const container = document.getElementById('concept-grid');
+            container.innerHTML = explorerConcepts.map(c => `
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between cursor-pointer group" onclick="openConceptModal('${c.id}')">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-xl mb-4 group-hover:scale-110 transition-transform shadow-md">
+                            <i class="fa-solid ${c.icon}"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">${c.badge}</span>
+                        <h3 class="text-xl font-bold text-white mt-3 mb-2">${c.title}</h3>
+                        <p class="text-sm text-gray-300 line-clamp-3">${c.desc}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-cyan-400 text-sm font-semibold group-hover:text-cyan-300">
+                        <span>Click to expand concept</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openConceptModal(id) {
+            const concept = explorerConcepts.find(c => c.id === id);
+            if (!concept) return;
+
+            document.getElementById('modal-icon-container').innerHTML = `<i class="fa-solid ${concept.icon}"></i>`;
+            document.getElementById('modal-title').textContent = concept.title;
+            document.getElementById('modal-badge').textContent = concept.badge;
+            document.getElementById('modal-description').textContent = concept.desc;
+            document.getElementById('modal-example').textContent = concept.example;
+            document.getElementById('modal-highlights').textContent = concept.highlights;
+
+            document.getElementById('concept-modal').classList.remove('hidden');
+        }
+
+        function closeConceptModal() {
+            document.getElementById('concept-modal').classList.add('hidden');
+        }
+
+        // Section 3: Applications Category Filtering
+        function renderApplications(filter = 'all') {
+            const container = document.getElementById('applications-grid');
+            const filtered = filter === 'all' 
+                ? applicationsData 
+                : applicationsData.filter(item => item.category === filter);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-purple-600/30 text-cyan-400 flex items-center justify-center text-lg border border-purple-500/30">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">${item.category}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">${item.title}</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterApplications(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600', 'text-white', 'shadow-lg');
+                btn.classList.add('glass-card', 'text-gray-300');
+            });
+
+            event.target.classList.remove('glass-card', 'text-gray-300');
+            event.target.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600', 'text-white', 'shadow-lg');
+
+            renderApplications(category);
+        }
+
+        // Section 4: 3D Flashcards Logic
+        let currentFlashcardIndex = 0;
+        let isFlipped = false;
+
+        function updateFlashcard() {
+            const cardData = flashcardDeck[currentFlashcardIndex];
+            const cardEl = document.getElementById('flashcard');
+
+            isFlipped = false;
+            cardEl.classList.remove('flipped');
+
+            setTimeout(() => {
+                document.getElementById('flashcard-category').textContent = cardData.category;
+                document.getElementById('flashcard-front-text').textContent = cardData.front;
+                document.getElementById('flashcard-back-text').textContent = cardData.back;
+                document.getElementById('flashcard-counter').textContent = `Card ${currentFlashcardIndex + 1} of ${flashcardDeck.length}`;
+            }, 150);
+        }
+
+        function flipFlashcard() {
+            const cardEl = document.getElementById('flashcard');
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                cardEl.classList.add('flipped');
+            } else {
+                cardEl.classList.remove('flipped');
+            }
+        }
+
+        function nextFlashcard() {
+            currentFlashcardIndex = (currentFlashcardIndex + 1) % flashcardDeck.length;
+            updateFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentFlashcardIndex = (currentFlashcardIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
+            updateFlashcard();
+        }
+
+        function restartFlashcards() {
+            currentFlashcardIndex = 0;
+            updateFlashcard();
+        }
+
+        // Section 5: Quiz State & Controller
+        let currentLevel = 'beginner';
+        let currentQuestionIdx = 0;
+        let userScore = 0;
+        let answered = false;
+
+        function startQuiz(level) {
+            currentLevel = level;
+            currentQuestionIdx = 0;
+            userScore = 0;
+            answered = false;
+
+            document.getElementById('quiz-level-select').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+
+            document.getElementById('quiz-level-badge').textContent = `${level} Level`;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const qData = quizData[currentLevel][currentQuestionIdx];
+            const total = quizData[currentLevel].length;
+
+            document.getElementById('next-question-btn').classList.add('hidden');
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = 'hidden p-4 rounded-xl text-sm leading-relaxed border';
+
+            document.getElementById('quiz-progress-text').textContent = `Question ${currentQuestionIdx + 1} of ${total}`;
+            const progressPercent = ((currentQuestionIdx + 1) / total) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('quiz-question').textContent = qData.q;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = qData.options.map((opt, idx) => `
+                <button onclick="selectQuizAnswer(${idx})" id="option-btn-${idx}" class="w-full text-left p-4 rounded-xl glass-card hover:bg-white/10 transition-all font-medium text-gray-200 border border-white/10 flex items-center justify-between">
+                    <span>${opt}</span>
+                    <i class="fa-regular fa-circle text-gray-500 text-lg icon-state"></i>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizAnswer(optIdx) {
+            if (answered) return;
+            answered = true;
+
+            const qData = quizData[currentLevel][currentQuestionIdx];
+            const isCorrect = optIdx === qData.answer;
+
+            if (isCorrect) {
+                userScore++;
+            }
+
+            qData.options.forEach((_, idx) => {
+                const btn = document.getElementById(`option-btn-${idx}`);
+                const icon = btn.querySelector('.icon-state');
+
+                if (idx === qData.answer) {
+                    btn.className = 'w-full text-left p-4 rounded-xl font-medium text-white bg-emerald-600/30 border-2 border-emerald-400 flex items-center justify-between';
+                    icon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+                } else if (idx === optIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-xl font-medium text-white bg-rose-600/30 border-2 border-rose-400 flex items-center justify-between';
+                    icon.className = 'fa-solid fa-circle-xmark text-rose-400 text-lg';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-xl font-medium text-gray-400 opacity-50 border border-white/5 flex items-center justify-between';
+                }
+            });
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-900/30', 'border-emerald-500/40', 'text-emerald-200');
+                feedbackBox.innerHTML = `<strong class="text-emerald-400">Correct!</strong> ${qData.explanation}`;
+            } else {
+                feedbackBox.classList.add('bg-rose-900/30', 'border-rose-500/40', 'text-rose-200');
+                feedbackBox.innerHTML = `<strong class="text-rose-400">Incorrect.</strong> ${qData.explanation}`;
+            }
+
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            const total = quizData[currentLevel].length;
+            if (currentQuestionIdx < total - 1) {
+                currentQuestionIdx++;
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            const total = quizData[currentLevel].length;
+            document.getElementById('final-score').textContent = `${userScore} / ${total}`;
+
+            const msgEl = document.getElementById('performance-msg');
+            const percentage = (userScore / total) * 100;
+
+            if (percentage === 100) {
+                msgEl.textContent = '🌟 Outstanding! Perfect score across all questions!';
+            } else if (percentage >= 60) {
+                msgEl.textContent = '👍 Great job! You hold a strong command of AI concepts.';
+            } else {
+                msgEl.textContent = '📚 Keep reviewing! Revisit the flashcards and try again!';
+            }
+        }
+
+        function resetQuizToSelect() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-level-select').classList.remove('hidden');
+        }
+
+        // Initialize dynamic grids on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderExplorerCards();
+            renderApplications('all');
+            updateFlashcard();
+        });
+    </script>
+</body>
+</html>
