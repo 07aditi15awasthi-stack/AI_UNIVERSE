@@ -12,4 +12,5 @@ Tech Used
 - Tailwind CSS
 - JavaScript
 
-  LIVE DEMO:
+LIVE DEMO:
+https://07aditi15awasthi-stack.github.io/AI_UNIVERSE/
